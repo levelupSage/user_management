@@ -1,0 +1,39 @@
+<mat-card class="form-card text-center">
+  <h2>Create User</h2>
+  <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+    
+    <!-- Username -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Username</mat-label>
+      <input matInput formControlName="username" placeholder="Enter username" required>
+      <mat-error *ngIf="userForm.get('username')?.hasError('required')">
+        Username is required
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Password -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Password</mat-label>
+      <input matInput type="password" formControlName="password" placeholder="Enter password" required>
+      <mat-error *ngIf="userForm.get('password')?.hasError('required')">
+        Password is required
+      </mat-error>
+    </mat-form-field>
+
+    <!-- User Type -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>User Type</mat-label>
+      <mat-select formControlName="type">
+        <mat-option value="Admin">Admin</mat-option>
+        <mat-option value="User">User</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Submit -->
+    <button mat-raised-button color="primary" type="submit">Register</button>
+  </form>
+</mat-card>
+
+
+
+
